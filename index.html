@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Text Cleaner — Aura Utility</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="title">Text Cleaner</h1>
+      <p class="subtitle">Privacy-first — client-side only</p>
+    </header>
+
+    <main class="grid">
+      <section class="card input-card">
+        <div class="card-header">
+          <h2>Input</h2>
+          <div class="stats" id="input-stats">0 chars • 0 words • 0 lines</div>
+        </div>
+        <div class="card-body">
+          <div class="controls">
+            <button id="exampleBtn" class="btn secondary">Example</button>
+            <button id="cleanBtn" class="btn primary">Clean</button>
+          </div>
+          <textarea id="input" class="monospace" placeholder="Paste your messy text here..." aria-label="Input text"></textarea>
+        </div>
+      </section>
+
+      <section class="card options-card">
+        <div class="card-header">
+          <h2>Cleaning Options</h2>
+        </div>
+        <div class="card-body">
+          <form id="optionsForm">
+            <label class="option"><input type="checkbox" id="optTrim" checked> <div class="opt-meta"><span class="opt-title">Trim lines</span><span class="opt-desc">Remove spaces at start/end of each line</span></div></label>
+
+            <label class="option"><input type="checkbox" id="optExtraSpaces" checked> <div class="opt-meta"><span class="opt-title">Remove extra spaces</span><span class="opt-desc">Replace multiple spaces with a single space</span></div></label>
+
+            <label class="option"><input type="checkbox" id="optRemoveEmpty"> <div class="opt-meta"><span class="opt-title">Remove empty lines</span><span class="opt-desc">Delete blank lines from the text</span></div></label>
+
+            <label class="option"><input type="checkbox" id="optRemoveBreaks"> <div class="opt-meta"><span class="opt-title">Remove line breaks</span><span class="opt-desc">Join all lines into a single paragraph</span></div></label>
+
+            <hr class="divider">
+
+            <div class="case-section">
+              <div class="case-label">CASE TRANSFORM</div>
+              <div class="segmented" role="tablist" id="caseButtons">
+                <button type="button" class="seg-btn active" data-value="none">None</button>
+                <button type="button" class="seg-btn" data-value="upper">UPPERCASE</button>
+                <button type="button" class="seg-btn" data-value="lower">lowercase</button>
+                <button type="button" class="seg-btn" data-value="title">Title Case</button>
+                <button type="button" class="seg-btn" data-value="sentence">Sentence case</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <section class="card output-card">
+        <div class="card-header">
+          <h2>Output</h2>
+          <div class="actions">
+            <button id="copyBtn" class="btn">Copy</button>
+            <button id="downloadBtn" class="btn">Download</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <textarea id="output" class="monospace" readonly placeholder="Cleaned text appears here"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Coded by @dev</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
